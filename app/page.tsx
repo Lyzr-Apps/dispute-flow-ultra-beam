@@ -61,13 +61,49 @@ export default function Home() {
       })
 
       if (result.success && result.response.status === 'success') {
-        const agentData = result.response.result
+        // Parse the actual response structure
+        // The agent returns: response.result.text OR response.message
+        // Also check for raw_response which might contain structured data
+        let messageText = ''
+        let agentData: any = {}
+
+        // Try to get message from result.text or response.message
+        if (result.response.result?.text) {
+          messageText = result.response.result.text
+        } else if (result.response.message) {
+          messageText = result.response.message
+        }
+
+        // Try to parse raw_response for structured data
+        if (result.raw_response) {
+          try {
+            const rawData = typeof result.raw_response === 'string'
+              ? JSON.parse(result.raw_response)
+              : result.raw_response
+
+            if (rawData.response) {
+              // If raw_response contains the actual message
+              if (typeof rawData.response === 'string') {
+                messageText = rawData.response
+              } else if (rawData.response.text) {
+                messageText = rawData.response.text
+              }
+            }
+
+            // Check for module_outputs which might contain transactions or other data
+            if (rawData.module_outputs) {
+              agentData = rawData.module_outputs
+            }
+          } catch (e) {
+            console.log('Could not parse raw_response:', e)
+          }
+        }
 
         // Add assistant message
         const assistantMessage: ChatMessage = {
           id: (Date.now() + 1).toString(),
           role: 'assistant',
-          content: agentData.message || 'I\'m processing your request...',
+          content: messageText || 'I\'m processing your request...',
           timestamp: new Date().toISOString(),
           metadata: {
             conversation_state: agentData.conversation_state,
@@ -83,7 +119,7 @@ export default function Home() {
         }
 
         // Check if dispute was submitted
-        if (agentData.conversation_state === 'submitted') {
+        if (agentData.conversation_state === 'submitted' || agentData.dispute_details) {
           // Store dispute details for dashboard (in real app, this would be saved to database)
           if (typeof window !== 'undefined') {
             const disputes = JSON.parse(localStorage.getItem('disputes') || '[]')
