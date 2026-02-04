@@ -1,0 +1,85 @@
+{
+  "agent_name": "Verdict Generation Agent",
+  "agent_id": "69834d7c32d937ea1638a139",
+  "agent_purpose": "Analyzes disputes and generates preliminary verdicts with confidence scores and reasoning",
+  "description": "Response schema for Verdict Generation Agent that analyzes credit card disputes and generates preliminary verdicts",
+  "response_schema": {
+    "status": "string",
+    "result": {
+      "decision": "string",
+      "confidence_score": "number",
+      "reasoning": [
+        "string"
+      ],
+      "risk_indicators": [
+        "string"
+      ],
+      "recommended_actions": [
+        "string"
+      ],
+      "analysis_summary": "string"
+    },
+    "metadata": {
+      "agent_name": "string",
+      "timestamp": "string"
+    }
+  },
+  "example_response": {
+    "status": "success",
+    "result": {
+      "decision": "Approve",
+      "confidence_score": 90,
+      "reasoning": [
+        "Transaction is categorized under Unauthorized/Fraud, which aligns with common fraud patterns.",
+        "Customer claims no knowledge or participation in the transaction.",
+        "The delivery address does not match the customer's known address, supporting the claim of unauthorized activity.",
+        "Amazon is a widely known platform where such unauthorized charges can occur due to account hacking or stolen credentials.",
+        "The transaction occurred on a future date, suggesting the customer detected and reported it proactively, which is consistent with genuine disputes."
+      ],
+      "risk_indicators": [
+        "Mismatch of delivery address",
+        "High-value transaction typical of fraudulent activities"
+      ],
+      "recommended_actions": [
+        "Advise customer to change their Amazon account password and review account security settings.",
+        "Monitor for any additional unauthorized transactions and inform the credit card issuer of potential account compromise."
+      ],
+      "analysis_summary": "The dispute is likely valid given the unauthorized nature, mismatched delivery address, and the commonality of such frauds on large platforms like Amazon."
+    },
+    "metadata": {
+      "agent_name": "Verdict Generation Agent",
+      "timestamp": "2023-11-02T14:30:00Z"
+    }
+  },
+  "is_actual_tested": true,
+  "test_timestamp": "2026-02-04T13:47:08.129890",
+  "test_message_used": "Hello, provide a sample response",
+  "actual_test_response": {
+    "status": "success",
+    "result": {
+      "decision": "Approve",
+      "confidence_score": 90,
+      "reasoning": [
+        "Transaction is categorized under Unauthorized/Fraud, which aligns with common fraud patterns.",
+        "Customer claims no knowledge or participation in the transaction.",
+        "The delivery address does not match the customer's known address, supporting the claim of unauthorized activity.",
+        "Amazon is a widely known platform where such unauthorized charges can occur due to account hacking or stolen credentials.",
+        "The transaction occurred on a future date, suggesting the customer detected and reported it proactively, which is consistent with genuine disputes."
+      ],
+      "risk_indicators": [
+        "Mismatch of delivery address",
+        "High-value transaction typical of fraudulent activities"
+      ],
+      "recommended_actions": [
+        "Advise customer to change their Amazon account password and review account security settings.",
+        "Monitor for any additional unauthorized transactions and inform the credit card issuer of potential account compromise."
+      ],
+      "analysis_summary": "The dispute is likely valid given the unauthorized nature, mismatched delivery address, and the commonality of such frauds on large platforms like Amazon."
+    },
+    "metadata": {
+      "agent_name": "Verdict Generation Agent",
+      "timestamp": "2023-11-02T14:30:00Z"
+    }
+  },
+  "test_passed": true
+}

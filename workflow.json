@@ -1,0 +1,76 @@
+{
+  "workflow": {
+    "name": "Credit Card Dispute Management System",
+    "description": "A multi-agent system for managing credit card disputes with conversational intake and automated verdict generation",
+    "pattern": "Multiple Independent Agents",
+    "nodes": [
+      {
+        "id": "customer_chat_input",
+        "type": "Input",
+        "label": "Customer Chat Input",
+        "nodeCategory": "input"
+      },
+      {
+        "id": "customer_dispute_agent",
+        "type": "Agent",
+        "label": "Customer Dispute Agent",
+        "nodeCategory": "agent",
+        "agent_id": "69834d67983ed3087c5bbaf2",
+        "agent_name": "Customer Dispute Agent",
+        "integrations": [
+          {
+            "name": "Stripe",
+            "actions": ["STRIPE_LIST_PAYMENT_INTENTS", "STRIPE_RETRIEVE_CUSTOMER"]
+          },
+          {
+            "name": "Intercom",
+            "actions": ["INTERCOM_REPLY_TO_CONVERSATION", "INTERCOM_CREATE_OR_UPDATE_TAG"]
+          }
+        ]
+      },
+      {
+        "id": "dispute_submission",
+        "type": "Conditional",
+        "label": "Dispute Submission Event",
+        "nodeCategory": "conditional"
+      },
+      {
+        "id": "verdict_generation_agent",
+        "type": "Agent",
+        "label": "Verdict Generation Agent",
+        "nodeCategory": "agent",
+        "agent_id": "69834d7c32d937ea1638a139",
+        "agent_name": "Verdict Generation Agent"
+      },
+      {
+        "id": "dispute_database",
+        "type": "Output",
+        "label": "Dispute Database",
+        "nodeCategory": "end"
+      }
+    ],
+    "edges": [
+      {
+        "source": "customer_chat_input",
+        "target": "customer_dispute_agent"
+      },
+      {
+        "source": "customer_dispute_agent",
+        "target": "dispute_submission"
+      },
+      {
+        "source": "dispute_submission",
+        "target": "verdict_generation_agent"
+      },
+      {
+        "source": "verdict_generation_agent",
+        "target": "dispute_database"
+      }
+    ]
+  },
+  "metadata": {
+    "created_at": "2026-02-04T00:00:00Z",
+    "total_agents": 2,
+    "agent_pattern": "Independent Agents"
+  }
+}

@@ -1,0 +1,54 @@
+{
+  "agent_name": "Customer Dispute Agent",
+  "agent_id": "69834d67983ed3087c5bbaf2",
+  "agent_purpose": "Conducts conversational dispute intake with customers, verifies identity, fetches transactions, collects dispute details, and submits disputes",
+  "description": "Response schema for Customer Dispute Agent that handles credit card dispute intake process",
+  "response_schema": {
+    "status": "string",
+    "result": {
+      "conversation_state": "string",
+      "message": "string",
+      "transactions": [
+        "any"
+      ],
+      "dispute_details": {},
+      "next_action": "string"
+    },
+    "metadata": {
+      "agent_name": "string",
+      "timestamp": "string"
+    }
+  },
+  "example_response": {
+    "status": "success",
+    "result": {
+      "conversation_state": "greeting",
+      "message": "Hello! I'd be happy to assist you with disputing this charge. Let's first verify your identity to ensure we can access your account details.",
+      "transactions": [],
+      "dispute_details": {},
+      "next_action": "Please provide your full name and the last four digits of your credit card."
+    },
+    "metadata": {
+      "agent_name": "Customer Dispute Agent",
+      "timestamp": "2023-10-01T12:00:00Z"
+    }
+  },
+  "is_actual_tested": true,
+  "test_timestamp": "2026-02-04T13:46:50.444480",
+  "test_message_used": "Hello, provide a sample response",
+  "actual_test_response": {
+    "status": "success",
+    "result": {
+      "conversation_state": "greeting",
+      "message": "Hello! I'd be happy to assist you with disputing this charge. Let's first verify your identity to ensure we can access your account details.",
+      "transactions": [],
+      "dispute_details": {},
+      "next_action": "Please provide your full name and the last four digits of your credit card."
+    },
+    "metadata": {
+      "agent_name": "Customer Dispute Agent",
+      "timestamp": "2023-10-01T12:00:00Z"
+    }
+  },
+  "test_passed": true
+}

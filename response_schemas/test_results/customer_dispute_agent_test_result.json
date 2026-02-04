@@ -1,0 +1,24 @@
+{
+  "agent_name": "Customer Dispute Agent",
+  "agent_id": "69834d67983ed3087c5bbaf2",
+  "test_message": "Hi, I see a charge on my card from Amazon for $299.99 that I didn't make. Can you help me dispute this?",
+  "expected_purpose": "Conversational dispute intake assistant",
+  "timestamp": "2026-02-04T13:46:50.444024",
+  "is_valid_json": true,
+  "validation_errors": [],
+  "actual_response": {
+    "status": "success",
+    "result": {
+      "conversation_state": "greeting",
+      "message": "Hello! I'd be happy to assist you with disputing this charge. Let's first verify your identity to ensure we can access your account details.",
+      "transactions": [],
+      "dispute_details": {},
+      "next_action": "Please provide your full name and the last four digits of your credit card."
+    },
+    "metadata": {
+      "agent_name": "Customer Dispute Agent",
+      "timestamp": "2023-10-01T12:00:00Z"
+    }
+  },
+  "raw_response": "{\n  \"status\": \"success\",\n  \"result\": {\n    \"conversation_state\": \"greeting\",\n    \"message\": \"Hello! I'd be happy to assist you with disputing this charge. Let's first verify your identity to ensure we can access your account details.\",\n    \"transactions\": [],\n    \"dispute_details\": {},\n    \"next_action\": \"Please provide your full name and the last four digits of your credit card.\"\n  },\n  \"metadata\": {\n    \"agent_name\": \"Customer Dispute Agent\",\n    \"timestamp\": \"2023-10-01T12:00:00Z\"\n  }\n}"
+}

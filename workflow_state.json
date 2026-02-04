@@ -1,0 +1,37 @@
+{
+  "workflow_name": "Credit Card Dispute Management System",
+  "workflow_type": "Multiple Independent Agents",
+  "created_at": "2026-02-04T00:00:00Z",
+  "agents": [
+    {
+      "agent_id": "69834d67983ed3087c5bbaf2",
+      "agent_name": "Customer Dispute Agent",
+      "agent_type": "Independent",
+      "description": "Conducts conversational dispute intake with customers, verifies customer identity, fetches and displays transaction history, collects dispute reason/category, and submits dispute to system",
+      "trigger": "Chat message on Customer Portal",
+      "integrations": ["Stripe API", "Intercom"],
+      "model": "gpt-4o",
+      "temperature": 0.4,
+      "top_p": 1
+    },
+    {
+      "agent_id": "69834d7c32d937ea1638a139",
+      "agent_name": "Verdict Generation Agent",
+      "agent_type": "Independent",
+      "description": "Analyzes submitted disputes, reviews transaction patterns, assesses dispute validity based on category and evidence, generates preliminary verdict with confidence score and reasoning",
+      "trigger": "Auto (on dispute submission)",
+      "integrations": ["Internal Dispute DB"],
+      "model": "gpt-4o",
+      "temperature": 0.3,
+      "top_p": 1
+    }
+  ],
+  "workflow_nodes": [
+    "customer_chat_input",
+    "customer_dispute_agent",
+    "dispute_submission",
+    "verdict_generation_agent",
+    "dispute_database"
+  ],
+  "total_agents": 2
+}
